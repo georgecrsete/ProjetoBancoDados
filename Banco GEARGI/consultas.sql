@@ -108,7 +108,6 @@ ORDER BY vi.data_vistoria;
 
 
 -- 19) Quais são todos os clientes e suas locações, incluindo quem nunca alugou?
---     (quem nunca alugou aparece com NULL nas colunas da locação)
 SELECT c.nome, l.id_locacao, l.data_retirada
 FROM cliente c
 LEFT JOIN locacao l ON l.id_cliente = c.id_cliente
@@ -132,20 +131,15 @@ FROM categoria c
 LEFT JOIN veiculo v ON v.id_categoria = c.id_categoria
 WHERE v.id_veiculo IS NULL;
 
--- 23) Quais são todos os veículos e suas locações, incluindo veículos nunca alugados? (RIGHT JOIN)
+-- 23) Quais são todos os veículos e suas locações, incluindo veículos nunca alugados?
 SELECT v.modelo, v.placa, lv.id_locacao
 FROM locacao_veiculo lv
 RIGHT JOIN veiculo v ON v.id_veiculo = lv.id_veiculo
 ORDER BY v.modelo;
 
--- 24) Refaça a consulta 23 usando LEFT JOIN, invertendo a ordem das tabelas. O resultado é o mesmo?
-SELECT v.modelo, v.placa, lv.id_locacao
-FROM veiculo v
-LEFT JOIN locacao_veiculo lv ON lv.id_veiculo = v.id_veiculo
-ORDER BY v.modelo;
 
--- 25) Quais veículos nunca foram alugados?
+-- 24) Quais veículos nunca foram alugados?
 SELECT v.modelo, v.placa
-FROM veiculo v
-LEFT JOIN locacao_veiculo lv ON lv.id_veiculo = v.id_veiculo
+FROM locacao_veiculo lv
+RIGHT JOIN veiculo v ON lv.id_veiculo = v.id_veiculo
 WHERE lv.id_locacao IS NULL;
